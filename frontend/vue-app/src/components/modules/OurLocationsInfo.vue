@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { apiUrl } from '../../api'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import markerIconUrl from 'leaflet/dist/images/marker-icon.png'
@@ -99,7 +100,7 @@ async function loadLocations() {
     params.set('type', selectedTypes.value[0])
   }
 
-  const url = `/api/locations/?${params.toString()}`
+  const url = apiUrl(`/api/locations/?${params.toString()}`)
 
   try {
     const response = await fetch(url, {

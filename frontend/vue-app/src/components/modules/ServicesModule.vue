@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
+import { apiUrl } from '../../api'
 
 const services = ref([])
 const isLoading = ref(true)
@@ -36,7 +37,7 @@ function formatPrice(price) {
 
 onMounted(async () => {
   try {
-    const response = await fetch('/api/services/')
+    const response = await fetch(apiUrl('/api/services/'))
 
     if (!response.ok) {
       throw new Error('Не удалось загрузить список услуг.')

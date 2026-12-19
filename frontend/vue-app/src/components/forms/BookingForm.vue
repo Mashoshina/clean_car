@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { apiUrl } from '../../api'
 
 const props = defineProps({
   selectedLocation: {
@@ -186,7 +187,7 @@ async function searchAddresses() {
 
   try {
     const params = new URLSearchParams({ q: query })
-    const response = await fetch(`/api/locations/search/?${params}`, {
+    const response = await fetch(apiUrl(`/api/locations/search/?${params}`), {
       signal: addressSearchController.signal,
     })
 
@@ -216,7 +217,7 @@ async function chooseAddress(suggestion) {
       q: suggestion.address,
       date: selectedDate.value,
     })
-    const response = await fetch(`/api/locations/?${params}`)
+    const response = await fetch(apiUrl(`/api/locations/?${params}`))
 
     if (!response.ok) {
       throw new Error('Не удалось загрузить данные точки.')
@@ -253,7 +254,7 @@ async function loadAvailability() {
       q: selectedPoint.value.address,
       date: selectedDate.value,
     })
-    const response = await fetch(`/api/locations/?${params}`, {
+    const response = await fetch(apiUrl(`/api/locations/?${params}`), {
       signal: availabilityController.signal,
     })
 
@@ -337,7 +338,7 @@ async function submitBooking() {
   submitError.value = ''
 
   try {
-    const response = await fetch('/api/bookings/', {
+    const response = await fetch(apiUrl('/api/bookings/'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

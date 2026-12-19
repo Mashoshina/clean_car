@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, ref } from 'vue'
+import { apiUrl } from '../../api'
 
 const emit = defineEmits(['close', 'created'])
 
@@ -41,7 +42,7 @@ async function submitReview() {
   isSubmitting.value = true
 
   try {
-    const response = await fetch('/api/reviews/', {
+    const response = await fetch(apiUrl('/api/reviews/'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

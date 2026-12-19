@@ -1,12 +1,13 @@
 <script setup>
 import { onMounted, ref } from 'vue'
+import { apiUrl } from '../../api'
 
 const announcements = ref(null)
 const error = ref('')
 
 async function loadAnnouncements() {
   try {
-    const response = await fetch('/api/announcements/')
+    const response = await fetch(apiUrl('/api/bookings/'))
 
     if (!response.ok) {
       throw new Error('Не удалось загрузить объявления.')

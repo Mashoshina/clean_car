@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
+import { apiUrl } from '../../api'
 
 const reviews = ref([])
 const isLoading = ref(true)
@@ -22,7 +23,7 @@ async function loadReviews() {
   error.value = ''
 
   try {
-    const response = await fetch('/api/reviews/')
+    const response = await fetch(apiUrl('/api/reviews/'))
 
     if (!response.ok) {
       throw new Error('Не удалось загрузить отзывы.')

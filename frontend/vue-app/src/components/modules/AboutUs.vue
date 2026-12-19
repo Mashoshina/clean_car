@@ -1,5 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue'
+import { apiUrl } from '../../api'
 
 const section = ref(null)
 const error = ref('')
@@ -7,7 +8,7 @@ const isLoading = ref(true)
 
 onMounted(async () => {
   try {
-    const response = await fetch('api/content/about-us/')
+    const response = await fetch(apiUrl('/api/content/about-us/'))
 
     if (!response.ok) {
       throw new Error('Не удалось загрузить раздел «О нас».')
