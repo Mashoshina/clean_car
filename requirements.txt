@@ -33,3 +33,5 @@ pytest-django==4.11.1
 gunicorn==23.0.0
 
 django-cors-headers==4.7.0
+
+whitenoise==6.9.0
